@@ -3,12 +3,6 @@
 
 %%
 
-
-% FIXME: delete file !
-
-% NOTE: could be outdated
-
-
 % ------------------------------------------------------------------------------
 
 clc
@@ -23,7 +17,7 @@ Profile_2 = 'weak';
 % Traits = ["nobg", "zerophi", 'nonoise', "lownoise", "constphi"];
 Traits_1 = ["lownoise", "nobg", "lowharm"];
 Traits_2 = ["", "", ""];
-Seed = ''; % QDNRSE
+Seed = 'LLGUHH'; % QDNRSE
 
 % LLGUHH (small signal)
 % IOTSCV (Phase test)
@@ -50,7 +44,7 @@ Synth_signal_2 = test_gen.signal_digitizer(Synth_signal_2, 6, 18-1);
 
 FRA_dev = test_gen.FRA_dummy_dev(Synth_time, Synth_signal_1, Synth_signal_2);
 
-test_gen.plot_test_signals(Synth_time, Synth_signal_1, Synth_signal_2);
+% test_gen.plot_test_signals(Synth_time, Synth_signal_1, Synth_signal_2);
 
 
 %
@@ -71,6 +65,8 @@ Time_to_overrange = Time_to_underrange;
 Overrange_tolerance = 0.2; % [%] // FIXME: (3) debug value
 Fs_new = Fs; % FIXME: add control of Fs to FRA_dummy_dev
 
+% FIXME: add method to FRA_dev to aks about MAX_CH1(2)_LIMIT
+% FIXME: 
 
 Channel_settings_1.underrange_force = Underrange_force_1;
 Channel_settings_1.max_ch1_limit = MAX_CH1_LIMIT;
@@ -118,6 +114,48 @@ Exit_flag
 FRA_dev.stop();
 
 
+%
+
+% Fitting part
+Accuracy_conf = Profile.accuracy_conf;
+
+Period_counter = Ch_data_1.period_counter;
+
+[Properties_1, Properties_2] = TDFRA_fit_core.get_fit_props(Period_counter);
+
+Max_points = 50e3;
+
+[Result_1, Residuals_1, DEBUG_1, Result_2, Residuals_2, DEBUG_2] = ...
+    TDFRA_fit_core.fit_two_channels(Ch_data_1, Ch_data_2, Properties_1, Properties_2, ...
+    Harm_num, Max_points);
+
+[Score_1, Score_2, Best_flag, Max_score] = ...
+    TDFRA_fit_viewer.score_calc(Result_1, Result_2, Accuracy_conf);
+
+klog.disp([newline 'Scores:' newline 'Ch1: ' num2str(Score_1) newline ...
+    'Ch2: ' num2str(Score_2) newline], "common")
+
+
+% Final plot part
+Axes_arr = TDFRA_fit_gui.init_gather_axes(Ax_arr);
+if numel(Axes_arr) == 2 && all(isvalid(Axes_arr))
+    style_num = 2;
+
+    Ax1 = Axes_arr(1);
+    Ax2 = Axes_arr(2);
+
+    TDFRA_fit_viewer.data_gather_plot(Ax1, Ch_data_1.time, Ch_data_1.voltage, ...
+        Ch_data_1.outliers_range, Result_1, style_num);
+    xlabel('t, s', 'Parent', Ax1)
+    ylabel('V1, V', 'Parent', Ax1)
+
+    TDFRA_fit_viewer.data_gather_plot(Ax2, Ch_data_2.time, Ch_data_2.voltage, ...
+        Ch_data_2.outliers_range, Result_2, style_num);
+    xlabel('t, s', 'Parent', Ax2);
+    ylabel('V2, V', 'Parent', Ax2);
+
+    drawnow
+end
 
 %% BUG REPORT
 
