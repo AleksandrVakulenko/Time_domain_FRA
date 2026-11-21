@@ -6,21 +6,22 @@ Sense_level_dB = +2; % [dB] FIXME: (3) magic constant
 Harm_num(Harm_num == 1) = [];
 
 Harm_amp_arr = zeros(size(Harm_num));
-Harm_amp_arr_dB = zeros(size(Harm_num));
+Harm_SNR_arr_dB = zeros(size(Harm_num));
 Harm_phi_arr = zeros(size(Harm_num));
 for i = 1:numel(Harm_num)
     Harm_freq = freq*Harm_num(i);
     [Harm_amp, Phi_harm] = TDFRA_fit_core.DFT_single_freq(T_arr, Residuals, Harm_freq);
     Harm_amp_arr(i) = Harm_amp;
-    Harm_to_noise_ration = Harm_amp/Noise_rms;
-    Harm_amp_arr_dB(i) = 20*log10(Harm_to_noise_ration);
     Harm_phi_arr(i) = Phi_harm;
+    Harm_to_noise_ration = Harm_amp/Noise_rms;
+    Harm_SNR_arr_dB(i) = 20*log10(Harm_to_noise_ration);
 end
 
-range = Harm_amp_arr_dB > Sense_level_dB;
+range = Harm_SNR_arr_dB > Sense_level_dB;
 Harm_num_out = Harm_num(range);
-Harm_amp_arr_dB = Harm_amp_arr_dB(range);
+Harm_amp_arr = Harm_amp_arr(range);
 Harm_phi_arr = Harm_phi_arr(range);
+Harm_SNR_arr_dB = Harm_SNR_arr_dB(range);
 
 N = numel(Harm_num_out);
 
