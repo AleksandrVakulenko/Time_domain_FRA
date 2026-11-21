@@ -31,6 +31,8 @@ Cos = V_arr.*Cos;
 Sin_sum = mean(Sin);
 Cos_sum = mean(Cos);
 
+% NOTE: this is right eq for phase calc, just adopted to find phase for 
+% sin signal: Amp*sin(2*pi*Freq*time + Phase/180*pi);
 Cplx = 1i*Cos_sum + 1*Sin_sum;
 
 Amp = abs(Cplx)*2;
