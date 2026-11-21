@@ -26,10 +26,12 @@ function Result = simple_sin_fit_f(Time, Signal, Freq, Estimations)
     A = Start_Amp;
     P = Start_Phi;
     C = Start_BG;
+
+    % FIXME: magic constant:
     %                     A     C     P      Z
-    opts.Lower      =  [   0   -5   -180   -inf ];
+    opts.Lower      =  [   0  -10   -180   -inf ];
     opts.StartPoint =  [   A    C      P      0 ];
-    opts.Upper      =  [  10   +5   +180   +inf ];
+    opts.Upper      =  [  10  +10   +180   +inf ];
     
     [fitresult, gof] = fit(Time', Signal', ft, opts);
     
