@@ -7,6 +7,9 @@ function [Phase, Status] = estimate_phi_part_sin(Time, Signal, Period)
 Time_len = Time(end) - Time(1);
 Fraction = Time_len/Period;
 
+Phase = [];
+Status = "error";
+
 if Fraction <= 0.4
     Phase = [];
     Status = "too short";
@@ -40,8 +43,12 @@ if Fraction > 1.4 && Fraction <= 2.0
     return
 end
 
-Phase = [];
-Status = "too long";
+if Fraction > 2.0
+    Phase = [];
+    Status = "too long";
+end
+
+
 
 
 end
