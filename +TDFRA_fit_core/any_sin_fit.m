@@ -174,10 +174,10 @@ if Freq_dev_flag
     StartPoint = [StartPoint 0];
     Upper = [Upper Freq_dev_range(2)];
 else
-    F_dev_str = ['*(' num2str(1+Freq_dev_const/1e6) ')'];
+    F_dev_str = ['*(' num2str(1+Freq_dev_const/1e6, '%.8e') ')'];
 end
 
-Eq = [Amp_str ' * sin(2*pi*' num2str(Freq) F_dev_str '*x + ' Phi_str '/180*pi) + ' BG_str];
+Eq = [Amp_str ' * sin(2*pi*' num2str(Freq, '%.6e') F_dev_str '*x + ' Phi_str '/180*pi) + ' BG_str];
 
 HPref = 'r';
 if ~isempty(Harm_est)

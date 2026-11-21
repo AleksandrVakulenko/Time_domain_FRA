@@ -11,7 +11,7 @@ Lower = [];
 StartPoint = [];
 Upper = [];
 
-F_dev_str = ['*(' num2str(1+Freq_dev_const/1e6) ')'];
+F_dev_str = ['*(' num2str(1+Freq_dev_const/1e6, '%0.8e') ')'];
 
 Eq = '';
 
@@ -21,7 +21,7 @@ if ~isempty(Harm_est)
         Status = Harm_est(i).status;
         Hn = Harm_est(i).n;
         HarmN_eq = [HPref num2str(Hn) 'a' '*sin(2*pi*' ...
-            num2str(Hn*Freq) F_dev_str '*x + ' HPref num2str(Hn) 'p' '/180*pi)'];
+            num2str(Hn*Freq, '%0.6e') F_dev_str '*x + ' HPref num2str(Hn) 'p' '/180*pi)'];
         Eq = [Eq ' + ' HarmN_eq];
         Lower = [Lower Harm_est(i).amp*0.001 Harm_est(i).phi-180];
         StartPoint = [StartPoint Harm_est(i).amp Harm_est(i).phi];

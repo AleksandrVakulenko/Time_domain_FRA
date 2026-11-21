@@ -15,7 +15,7 @@ function Result = simple_sin_fit_f(Time, Signal, Freq, Estimations)
     Start_Phi = Estimations(1).phi;
     Start_BG = Estimations(1).bg;
     
-    Eq = [ 'A*sin(2*pi*' num2str(Freq) '*x+P/180*pi) + C + Z*x' ];
+    Eq = [ 'A*sin(2*pi*' num2str(Freq, '%0.6e') '*x+P/180*pi) + C + Z*x' ];
     
     ft = fittype(Eq, 'independent', 'x', 'dependent', 'y');
     opts = fitoptions('Method', 'NonlinearLeastSquares');

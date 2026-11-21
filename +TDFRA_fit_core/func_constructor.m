@@ -30,16 +30,16 @@ end
 
 
 
-x12s = ['(' num2str(x1 - x2) ')'];
-x13s = ['(' num2str(x1 - x3) ')'];
-x21s = ['(' num2str(x2 - x1) ')'];
-x23s = ['(' num2str(x2 - x3) ')'];
-x31s = ['(' num2str(x3 - x1) ')'];
-x32s = ['(' num2str(x3 - x2) ')'];
+x12s = ['(' num2str(x1 - x2, '%0.6e') ')'];
+x13s = ['(' num2str(x1 - x3, '%0.6e') ')'];
+x21s = ['(' num2str(x2 - x1, '%0.6e') ')'];
+x23s = ['(' num2str(x2 - x3, '%0.6e') ')'];
+x31s = ['(' num2str(x3 - x1, '%0.6e') ')'];
+x32s = ['(' num2str(x3 - x2, '%0.6e') ')'];
 
-x1s = ['(' 'x/' num2str(1) '-' num2str(x1) ')'];
-x2s = ['(' 'x/' num2str(1) '-' num2str(x2) ')'];
-x3s = ['(' 'x/' num2str(1) '-' num2str(x3) ')'];
+x1s = ['(' 'x/' num2str(1, '%0.6e') '-' num2str(x1, '%0.6e') ')'];
+x2s = ['(' 'x/' num2str(1, '%0.6e') '-' num2str(x2, '%0.6e') ')'];
+x3s = ['(' 'x/' num2str(1, '%0.6e') '-' num2str(x3, '%0.6e') ')'];
 
 y1s = ['' Par_pref '1'];
 y2s = ['' Par_pref '2'];
