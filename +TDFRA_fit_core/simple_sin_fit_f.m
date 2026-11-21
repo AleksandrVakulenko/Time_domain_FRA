@@ -72,8 +72,14 @@ end
 function Result = combining_estimations(Estimations)
     N = numel(Estimations);
     % FIXME: (2) UNDONE function
+
+    Phi = [Estimations.phi];
+    Phi = TDFRA_fit_core.Phase_array_align(Phi);
+
     Result.amp = mean([Estimations.amp]);
     Result.bg = mean([Estimations.bg]);
-    Result.phi = mean([Estimations.phi]);
+    Result.phi = mean(Phi);
     
 end
+
+
