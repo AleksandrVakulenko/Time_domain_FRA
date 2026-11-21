@@ -4,7 +4,7 @@ arguments
     Time
     Signal
     Period
-    mode {mustBeMember(mode, ["first", "last"])} = first
+    mode {mustBeMember(mode, ["first", "last"])} = "first"
     Scale = 1
 end
 if mode == "last"

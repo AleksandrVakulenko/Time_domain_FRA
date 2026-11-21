@@ -141,7 +141,7 @@ title('Residuals histogram')
 
 
 %%
-HHH = TDFRA_fit_viewer.Harm_calc(Result, T_arr);
+HHH = TDFRA_fit_viewer.Harm_calc(Result_in, T_arr);
 plot(T_arr, HHH);
 %%
 
