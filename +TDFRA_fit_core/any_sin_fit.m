@@ -185,7 +185,7 @@ if ~isempty(Harm_est)
         Status = Harm_est(i).status;
         Hn = Harm_est(i).n;
         HarmN_eq = [HPref num2str(Hn) 'a' '*sin(2*pi*' ...
-            num2str(Hn*Freq) F_dev_str '*x + ' HPref num2str(Hn) 'p' '/180*pi)'];
+            num2str(Hn*Freq, '%.6e') F_dev_str '*x + ' HPref num2str(Hn) 'p' '/180*pi)'];
         Eq = [Eq ' + ' HarmN_eq];
         if Status == "est_1"
             % FIXME: (2) phi limits enougth?
