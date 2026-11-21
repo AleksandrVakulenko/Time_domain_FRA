@@ -13,7 +13,7 @@ if class(Fig_or_ax1) == "matlab.ui.Figure"
         Replace_axes = true;
     else
         for i = 1:N
-            if class(F_ch) ~= "matlab.graphics.axis.Axes"
+            if class(F_ch(i)) ~= "matlab.graphics.axis.Axes"
                 Replace_axes = true;
             end
         end
