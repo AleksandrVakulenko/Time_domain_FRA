@@ -11,6 +11,7 @@ arguments
     Fig_or_ax = []
 end
 
+% FIXME: bad check method
 if ~isempty(Resources)
     Stop_button = Resources.stop_button;
     Underrange_ind = Resources.underrange_ind;
@@ -18,6 +19,15 @@ if ~isempty(Resources)
         Underrange_ind_set_f = Underrange_ind.UserData;
     else
         Underrange_ind_set_f = [];
+    end
+
+    if any(cellfun(@(x) x == "temp_controller", fields(Resources)))
+        Temp_ctrl = Resources.temp_controller;
+        if ~isa(Temp_ctrl, "adev_dummy.temp_ctrl")
+            Temp_ctrl = [];
+        end
+    else
+        Temp_ctrl = [];
     end
 else
     Stop_button = [];

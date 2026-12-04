@@ -94,9 +94,12 @@ Settings.channel_settings_2 = Channel_settings_2;
 Fig = TDFRA_fit_gui.init_Aster_FRA_gui();
 Ax_arr = [Fig.UserData.axes_top Fig.UserData.axes_bot];
 Stop_button = Fig.UserData.stop_button;
+Resources = [];
 Resources.stop_button = Stop_button;
 Resources.underrange_ind = Fig.UserData.underrange_ind;
 Resources.range_ind = Fig.UserData.range_ind;
+Dummy_com_port = [];
+Resources.temp_controller = adev_dummy.temp_ctrl(Dummy_com_port);
 %
 
 
