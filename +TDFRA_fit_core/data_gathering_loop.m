@@ -1,5 +1,6 @@
-function [Exit_flag, Ch_data_1, Ch_data_2] = data_gathering_loop(Resources, ...
-    FRA_dev, Freq, Harm_num, Profile, Settings, Fig_or_ax)
+function [Exit_flag, Ch_data_1, Ch_data_2, Side_data] = ...
+    data_gathering_loop(Resources, FRA_dev, Freq, Harm_num, Profile, ...
+                        Settings, Fig_or_ax)
 
 arguments
     Resources
@@ -34,6 +35,10 @@ else
     Underrange_ind_set_f = [];
 end
 
+if ~isempty(Temp_ctrl)
+    Temp_check_period = 0.5; % [s] FIXME: magic constant
+    Temp_timer = TDFRA_fit_other.Periodic_timer(Temp_check_period);
+end
 
 Overrange_request_not_possible = false; % FIXME: debug for Aster
 
@@ -121,6 +126,10 @@ V1_arr = [];
 V2_arr = [];
 V1_arr_raw = [];
 V2_arr_raw = [];
+Side_data = [];
+Side_data.start_time = datetime;
+Temp_arr.time = [];
+Temp_arr.value = [];
 
 % FIXME: need refactor
 Estimations_1 = TDFRA_fit_core.Estimation_type.empty;
@@ -209,6 +218,12 @@ while ~stop
     
     Time_passed = T_arr(end);
     Periods_counter = Time_passed/Period;
+
+    if ~isempty(Temp_ctrl) && Temp_timer.check()
+        Temp_value = Temp_ctrl.get_actual_temp();
+        Temp_arr.time = [Temp_arr.time Time_passed];
+        Temp_arr.value = [Temp_arr.value Temp_value];
+    end
 
     if Time_passed > Min_time && Ready_to_stop
         klog.disp(['Time passed = ' num2str(Time_passed, '%0.1f') ' s ' ...
@@ -470,6 +485,9 @@ while ~stop
               'all(isvalid(Axes_arr)) = ' num2str(all(isvalid(Axes_arr)))], "debug_full")
     end
 end
+
+Side_data.end_time = datetime;
+Side_data.temp_data = Temp_arr;
 
 if Exit_flag == 40
     Ch_data_1 = TDFRA_fit_core.Ch_data_type.empty();
