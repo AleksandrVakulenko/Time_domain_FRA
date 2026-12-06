@@ -30,9 +30,17 @@ if ~isempty(Resources)
     else
         Temp_ctrl = [];
     end
+
+    if any(cellfun(@(x) x == "temp_indicator", fields(Resources)))
+        Temp_indicator_set_f = Resources.temp_indicator.UserData;
+    else
+        Temp_indicator_set_f = [];  
+    end
+
 else
     Stop_button = [];
     Underrange_ind_set_f = [];
+    Temp_indicator_set_f = [];
 end
 
 if ~isempty(Temp_ctrl)
@@ -223,6 +231,10 @@ while ~stop
         Temp_value = Temp_ctrl.get_actual_temp();
         Temp_arr.time = [Temp_arr.time Time_passed];
         Temp_arr.value = [Temp_arr.value Temp_value];
+        % FIXME: add indicator update here
+        if ~isempty(Temp_indicator_set_f)
+            Temp_indicator_set_f(Temp_value);
+        end
     end
 
     if Time_passed > Min_time && Ready_to_stop

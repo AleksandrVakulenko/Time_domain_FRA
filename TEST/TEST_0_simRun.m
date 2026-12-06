@@ -98,6 +98,7 @@ Resources = [];
 Resources.stop_button = Stop_button;
 Resources.underrange_ind = Fig.UserData.underrange_ind;
 Resources.range_ind = Fig.UserData.range_ind;
+Resources.temp_indicator = Fig.UserData.temp_indicator;
 Dummy_com_port = [];
 Resources.temp_controller = adev_dummy.temp_ctrl(Dummy_com_port);
 %
