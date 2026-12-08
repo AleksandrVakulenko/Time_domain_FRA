@@ -128,8 +128,15 @@ end
 
 
 function set_temp_string(x, Temp_indicator)
-disp('NYAN!')
-Temp_indicator.String = ['T = ' num2str(x, '%0.3f') ' K'];
+persistent twister_ind;
+if isempty(twister_ind)
+    twister_ind = 0;
+end
+twister_arr = '\|/-';
+tw_char = twister_arr(twister_ind+1);
+Temp_indicator.String = ['(' tw_char ') ' 'T = ' num2str(x, '%0.3f') ' K'];
+
+twister_ind = mod(twister_ind + 1, numel(twister_arr));
 
 end
 

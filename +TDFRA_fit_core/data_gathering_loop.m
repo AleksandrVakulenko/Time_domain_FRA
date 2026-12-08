@@ -24,7 +24,7 @@ if ~isempty(Resources)
 
     if any(cellfun(@(x) x == "temp_controller", fields(Resources)))
         Temp_ctrl = Resources.temp_controller;
-        if ~isa(Temp_ctrl, "adev_dummy.temp_ctrl")
+        if isa(Temp_ctrl, "adev_dummy.temp_ctrl")
             Temp_ctrl = [];
         end
     else
