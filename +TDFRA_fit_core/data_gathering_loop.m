@@ -1,3 +1,64 @@
+%DATA_GATHERING_LOOP Acquire and prefit two-channel time-domain data.
+%   [Exit_flag, Ch_data_1, Ch_data_2, Misc_data] = data_gathering_loop( ...
+%   Resources, FRA_dev, Freq, Harm_num, Profile, Settings, Fig_or_ax)
+%   acquires voltage samples from both channels, applies optional power-line
+%   filtering, performs incremental estimations and prefitting, and checks
+%   underrange, overrange, timeout and external-stop conditions. Instrument
+%   range switching is performed by the caller.
+%
+%   INPUTS
+%       Resources       - Structure with GUI and temperature resources:
+%           .stop_button      - Stop-button handle checked during acquisition.
+%           .underrange_ind   - Underrange indicator whose UserData stores the
+%                               update function; use [] to disable updates.
+%           .temp_controller  - Optional temperature controller implementing
+%                               get_actual_temp. A dummy controller is ignored.
+%           .temp_indicator   - Optional indicator whose UserData stores the
+%                               temperature update function.
+%       FRA_dev         - Device object providing get_VV and returning time,
+%                         channel-1 and channel-2 sample arrays.
+%       Freq            - Fundamental frequency, Hz.
+%       Harm_num        - Harmonic numbers used during prefitting. Entries
+%                         equal to 1 are removed before processing.
+%       Profile         - Time-profile structure with times_conf and
+%                         accuracy_conf, normally obtained from
+%                         TDFRA_fit_core.get_time_config.
+%       Settings        - Structure with use_power_line_filter and
+%                         channel_settings_1/channel_settings_2. Each channel
+%                         structure contains underrange_force, max_ch1_limit,
+%                         time_to_underrange, time_to_overrange,
+%                         overrange_tolerance and fs.
+%       Fig_or_ax       - Optional figure or axes array used for live plots.
+%                         Default = [].
+%
+%   OUTPUTS
+%       Exit_flag       - Outcome code:
+%                           0   - requested acquisition completed.
+%                           30  - maximum acquisition time exceeded.
+%                           40  - external stop requested.
+%                           101 / 102 - underrange on channel 1 / 2.
+%                           201 / 202 - overrange on channel 1 / 2.
+%       Ch_data_1       - TDFRA_fit_core.Ch_data_type object containing
+%                         channel-1 samples, exclusions, estimations and fit
+%                         metadata. Empty when Exit_flag == 40.
+%       Ch_data_2       - Same for channel 2. Channel-2 input samples are
+%                         inverted before processing.
+%       Misc_data       - TDFRA_fit_core.Misc_data object with:
+%           .time_data      - Wall-clock start_time and end_time of acquisition.
+%           .temp_data      - Temperature samples. time contains seconds from
+%                             the first acquired sample; temp_a contains values
+%                             returned by get_actual_temp. Without a controller,
+%                             these arrays remain empty.
+%
+%   NOTES
+%       Temperature is read at most once every 0.5 s when a controller is
+%       available. The metadata container is returned for every exit code,
+%       including an external stop. Fitting errors are rethrown.
+%
+%   See also TDFRA_fit_core.get_time_config,
+%            TDFRA_fit_core.fit_two_channels, TDFRA_fit_core.Misc_data,
+%            TDFRA_fit_core.Time_data, TDFRA_fit_core.Temperature_data.
+
 function [Exit_flag, Ch_data_1, Ch_data_2, Misc_data] = ...
     data_gathering_loop(Resources, FRA_dev, Freq, Harm_num, Profile, ...
                         Settings, Fig_or_ax)
