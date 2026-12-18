@@ -501,7 +501,7 @@ Time_data.end_time = datetime;
 
 Misc_data = TDFRA_fit_core.Misc_data;
 Misc_data.time_data = Time_data;
-Misc_data.temperature_data = Temp_data;
+Misc_data.temp = Temp_data;
 
 if Exit_flag == 40
     Ch_data_1 = TDFRA_fit_core.Ch_data_type.empty();
