@@ -1,4 +1,4 @@
-function [Exit_flag, Ch_data_1, Ch_data_2, Side_data] = ...
+function [Exit_flag, Ch_data_1, Ch_data_2, Misc_data] = ...
     data_gathering_loop(Resources, FRA_dev, Freq, Harm_num, Profile, ...
                         Settings, Fig_or_ax)
 
@@ -134,10 +134,8 @@ V1_arr = [];
 V2_arr = [];
 V1_arr_raw = [];
 V2_arr_raw = [];
-Side_data = [];
-Side_data.start_time = datetime;
-Temp_arr.time = [];
-Temp_arr.value = [];
+Time_data = TDFRA_fit_core.Time_data(datetime);
+Temp_data = TDFRA_fit_core.Temperature_data();
 
 % FIXME: need refactor
 Estimations_1 = TDFRA_fit_core.Estimation_type.empty;
@@ -229,8 +227,9 @@ while ~stop
 
     if ~isempty(Temp_ctrl) && Temp_timer.check()
         Temp_value = Temp_ctrl.get_actual_temp();
-        Temp_arr.time = [Temp_arr.time Time_passed];
-        Temp_arr.value = [Temp_arr.value Temp_value];
+        Temp_data.time = [Temp_data.time Time_passed];
+        Temp_data.temp_a = [Temp_data.temp_a Temp_value];
+        
         % FIXME: add indicator update here
         if ~isempty(Temp_indicator_set_f)
             Temp_indicator_set_f(Temp_value);
@@ -498,8 +497,11 @@ while ~stop
     end
 end
 
-Side_data.end_time = datetime;
-Side_data.temp_data = Temp_arr;
+Time_data.end_time = datetime;
+
+Misc_data = TDFRA_fit_core.Misc_data;
+Misc_data.time_data = Time_data;
+Misc_data.temperature_data = Temp_data;
 
 if Exit_flag == 40
     Ch_data_1 = TDFRA_fit_core.Ch_data_type.empty();
